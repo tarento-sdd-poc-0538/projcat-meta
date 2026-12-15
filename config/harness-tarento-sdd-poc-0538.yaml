@@ -1,0 +1,105 @@
+apiVersion: launchpad/v1
+kind: HarnessConfig
+org: tarento-sdd-poc-0538
+
+# Day 1: meta is PRD-ready. App profiles below are Day N (uncomment when needed).
+# skills[].ref: latest  → apply-harness resolves GitHub releases/latest on each apply.
+# Or pin an explicit tag (e.g. v0.5.0-rc.2) to freeze.
+delivery_contract: sdd-delivery/v2
+delivery_roles:
+  engineering-gate: pe-team
+
+profiles:
+  meta-pm:
+    # constitution: omitted — meta repos hold config/planning docs, not code.
+    skills:
+      - repo: prayog-skills
+        ref: v0.5.5
+    skill_runtimes:
+      - .agents/skills
+      - .claude/skills
+    # owners defaults: team pm-team, layout meta
+    # PM authoring: /prd-think → /prd-quality from pinned prayog meta-pm profile
+
+  # ─── Day N — uncomment when you add this stack to governance ─────────────
+  # python-backend:
+  #   constitution:
+  #     repo: python-services-rules
+  #     ref: v2.1.0
+  #   skills:
+  #     - repo: prayog-skills
+  #       ref: latest
+  #   # owners defaults: team backend-devs, layout app_src
+
+  # nextjs-frontend:
+  #   constitution:
+  #     repo: nextjs-bff-rules
+  #     ref: v0.1.4
+  #   skills:
+  #     - repo: prayog-skills
+  #       ref: latest
+  #   # owners defaults: team frontend-devs, layout app_nextjs
+
+  # terraform-iac:
+  #   constitution:
+  #     repo: terraform-infra-rules
+  #     ref: v0.1.2
+  #   skills:
+  #     - repo: prayog-skills
+  #       ref: latest
+  #   # owners defaults: team platform-devs, layout iac
+
+  # flink:
+  #   constitution:
+  #     repo: data-platform-rules
+  #     ref: v0.3.1
+  #   skills:
+  #     - repo: prayog-skills
+  #       ref: latest
+  #   # owners defaults: team data-platform-devs, layout flink
+
+  # edge-agent:
+  #   constitution:
+  #     repo: edge-agent-rules
+  #     ref: v0.1.0
+  #   skills:
+  #     - repo: prayog-skills
+  #       ref: latest
+  #   # owners defaults: team edge-agent-devs, layout app_src
+
+  # edge-inference-engine:
+  #   constitution:
+  #     repo: edge-inference-engine-rules
+  #     ref: v0.1.0
+  #   skills:
+  #     - repo: prayog-skills
+  #       ref: latest
+  #   owners:
+  #     team: edge-agent-devs
+  #     layout: app_src
+  #     extra_paths:
+  #       - /model_checkpoints/
+
+  # android-kotlin:
+  #   constitution:
+  #     repo: android-kotlin-rules
+  #     ref: v0.1.0
+  #   skills:
+  #     - repo: prayog-skills
+  #       ref: latest
+  #   owners:
+  #     team: mobile-devs
+  #     layout: android_kotlin
+
+  # ios-swift:
+  #   constitution:
+  #     repo: ios-swift-rules
+  #     ref: v0.1.0
+  #   skills:
+  #     - repo: prayog-skills
+  #       ref: latest
+  #   owners:
+  #     team: mobile-devs
+  #     layout: ios_swift
+
+repos: {}

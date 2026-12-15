@@ -1,0 +1,8 @@
+apiVersion: launchpad/v1
+kind: Programme
+programme: Project Catalogue
+programme_slug: projcat
+org: tarento-sdd-poc-0538
+meta_repo: projcat-meta
+forge:
+  provider: github
