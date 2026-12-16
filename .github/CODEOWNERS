@@ -1,0 +1,31 @@
+# Platform / meta profile — copy to <client>-meta root as CODEOWNERS
+# Replace @tarento-sdd-poc-0538/... with actual GitHub org/team names.
+
+# ── PRD and initiatives ────────────────────────────────────────────────────────
+
+# PRD files are PM + PE — product intent + architecture sign-off
+/prd/                                                @tarento-sdd-poc-0538/pm-team @tarento-sdd-poc-0538/pe-team
+
+# Work manifests — PM merges only (branch protection enforces this)
+/work/                                               @tarento-sdd-poc-0538/pm-team
+
+# ── Platform configuration ────────────────────────────────────────────────────
+
+# Harness, gitflow, org config — platform ops team
+/config/                                             @tarento-sdd-poc-0538/pe-team
+
+# Process playbook — platform devs + PM co-own
+/playbook/                                           @tarento-sdd-poc-0538/pe-team @tarento-sdd-poc-0538/pm-team
+
+# Wiki content
+/wiki/                                               @tarento-sdd-poc-0538/pe-team
+
+# ── Constitution ──────────────────────────────────────────────────────────────
+
+# Rules and skills — PE guild owns the engineering constitution
+.cursor/rules/                                       @tarento-sdd-poc-0538/pe-team
+.agents/skills/                                      @tarento-sdd-poc-0538/pe-team
+
+# ── Default ───────────────────────────────────────────────────────────────────
+
+*                                                    @tarento-sdd-poc-0538/pm-team

@@ -1,0 +1,43 @@
+apiVersion: launchpad/v1
+kind: GovernanceConfig
+
+# Day 1: meta repo only.
+# Add app repos incrementally (Day N) by uncommenting / adding repo blocks.
+org: tarento-sdd-poc-0538
+
+stack_profiles:
+  meta-pm: Programme management & ADR meta repo
+  # Add a stack for each technology profile you use; each needs a harness profile.
+  # python-backend: Python / FastAPI microservice
+  # nextjs-frontend: Next.js frontend or BFF
+  # terraform-iac: Terraform infrastructure-as-code
+  # flink: Flink streaming monorepo (team: data-platform-devs)
+  # edge-agent: Edge agent services
+  # platform-tooling: Kit/SSOT brownfield
+
+teams:
+  - name: pm-team
+    description: Product — PRD and meta develop merges
+    privacy: closed
+  - name: pe-team
+    description: Platform engineering — delivery gates and technical review
+    privacy: closed
+
+repos:
+  projcat-meta:
+    stack: meta-pm
+    teams: [pm-team, pe-team]
+    visibility: public
+    description: Control-plane for tarento-sdd-poc-0538
+
+policy:
+  default_branch: main
+  integration_branch: develop
+  require_pr_reviews: 1
+  dismiss_stale_reviews: true
+
+project_board:
+  enabled: true
+  name: "tarento-sdd-poc-0538 Board"
+  number: 1
+  url: https://github.com/orgs/tarento-sdd-poc-0538/projects/1
