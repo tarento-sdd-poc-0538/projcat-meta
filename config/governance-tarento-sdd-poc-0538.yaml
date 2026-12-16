@@ -39,3 +39,5 @@ policy:
 project_board:
   enabled: true
   name: "tarento-sdd-poc-0538 Board"
+  number: 1
+  url: https://github.com/orgs/tarento-sdd-poc-0538/projects/1
