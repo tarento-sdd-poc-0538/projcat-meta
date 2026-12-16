@@ -22,23 +22,27 @@ profiles:
     # PM authoring: /prd-think → /prd-quality from pinned prayog meta-pm profile
 
   # ─── Day N — uncomment when you add this stack to governance ─────────────
-  # python-backend:
-  #   constitution:
-  #     repo: python-services-rules
-  #     ref: v2.1.0
-  #   skills:
-  #     - repo: prayog-skills
-  #       ref: latest
-  #   # owners defaults: team backend-devs, layout app_src
+  python-backend:
+    constitution:
+      repo: python-services-rules
+      ref: v0.5.12
+    skills:
+      - repo: prayog-skills
+        ref: latest
+    owners:
+      team: pe-team
+      layout: app_src
 
-  # nextjs-frontend:
-  #   constitution:
-  #     repo: nextjs-bff-rules
-  #     ref: v0.1.4
-  #   skills:
-  #     - repo: prayog-skills
-  #       ref: latest
-  #   # owners defaults: team frontend-devs, layout app_nextjs
+  nextjs-frontend:
+    constitution:
+      repo: nextjs-bff-rules
+      ref: v0.1.4
+    skills:
+      - repo: prayog-skills
+        ref: latest
+    owners:
+      team: pe-team
+      layout: app_nextjs
 
   # terraform-iac:
   #   constitution:

@@ -8,8 +8,8 @@ org: tarento-sdd-poc-0538
 stack_profiles:
   meta-pm: Programme management & ADR meta repo
   # Add a stack for each technology profile you use; each needs a harness profile.
-  # python-backend: Python / FastAPI microservice
-  # nextjs-frontend: Next.js frontend or BFF
+  python-backend: Python / FastAPI microservice
+  nextjs-frontend: Next.js frontend or BFF
   # terraform-iac: Terraform infrastructure-as-code
   # flink: Flink streaming monorepo (team: data-platform-devs)
   # edge-agent: Edge agent services
@@ -29,6 +29,19 @@ repos:
     teams: [pm-team, pe-team]
     visibility: public
     description: Control-plane for tarento-sdd-poc-0538
+
+  # INIT-PROJCAT-001 (IM-01) — planned; created by launchpad on apply.
+  projcat-api:
+    stack: python-backend
+    teams: [pe-team]
+    visibility: public
+    description: Project Catalogue backend API and system of record
+
+  projcat-web:
+    stack: nextjs-frontend
+    teams: [pe-team]
+    visibility: public
+    description: Project Catalogue web UI
 
 policy:
   default_branch: main

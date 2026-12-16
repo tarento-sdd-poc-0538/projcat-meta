@@ -15,6 +15,48 @@ services:
     links:
       repo: https://github.com/tarento-sdd-poc-0538/projcat-meta
 
+  # INIT-PROJCAT-001 (IM-01): API + web split. Planned until scaffolded.
+  projcat-api:
+    stack: python-backend
+    description: >-
+      Project Catalogue backend: system of record and API for project records
+      and their per-project tiered (Basic / Team / Commercial) access.
+    status: planned
+    teams: [pe-team]
+    owns:
+      - Project records and lifecycle (create, edit, back-fill, close; planned end date and its history)
+      - Per-project cumulative tier authorization and field-level filtering on every read and search response
+      - Team membership, team history and final team
+      - Closure and roll-off handovers; ownership handover, reassignment and custodians
+      - Leadership role grants and Commercial-access approval requests for admin owners
+      - Tier-respecting search and filters, including confidential-client masking
+      - Review cycle, stale and overdue-for-closure flags; coverage view and kill-criterion measures
+      - Maintained value lists (domain, industry, tech stack) and value requests
+      - Audit log
+      - Employee identity, exit status and admin group from the organization SSO/directory (external integration)
+    depends_on: []
+    links:
+      repo: https://github.com/tarento-sdd-poc-0538/projcat-api
+
+  projcat-web:
+    stack: nextjs-frontend
+    description: >-
+      Project Catalogue web UI for employees, owners, admins and leadership;
+      renders only what projcat-api delivers for the viewer's tier.
+    status: planned
+    teams: [pe-team]
+    owns:
+      - SSO sign-in and session for the catalogue web app
+      - Search and filter screens and the project record view
+      - Record create/edit, back-fill and planned-end-date screens
+      - Membership, roll-off, closure-handover and ownership-handover flows
+      - Admin screens (value lists, value requests, leadership role, custodians, coverage view)
+      - Leadership screen for Commercial-access approval requests
+      - In-app stale, overdue and value-request status indicators
+    depends_on: [projcat-api]
+    links:
+      repo: https://github.com/tarento-sdd-poc-0538/projcat-web
+
   # ─── Day-N examples (uncomment when the repo is live) ───────────────────
   #
   # <slug>-api:
