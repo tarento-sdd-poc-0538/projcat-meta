@@ -3,121 +3,148 @@
 **Document:** `prd/INIT-PROJCAT-001.md`
 **Initiative:** INIT-PROJCAT-001
 **Validated on:** 2026-12-16
-**report_revision:** 1
-**previous_revision:** none
-**Mode:** Full (no prior report)
-**Sources checked:** 2 supporting documents (`prd/reports/INIT-PROJCAT-001-prd-quality.md`, `prd/reports/INIT-PROJCAT-001-prd-think.md` … `-prd-think-4.md` as provenance). The primary brief exists only as `/prd-think` conversation arguments and was not saved to disk.
-**Checks run:** 15 (11 semantic + 4 structural). Checks 1, 4 and 5 were SKIPPED; reasons below.
-**Findings:** 24 total (1 Critical, 11 Should Fix, 3 Verify, 9 Gaps)
+**report_revision:** 2
+**previous_revision:** 1
+**Sources checked:** 1 source document, `prd/sources/INIT-PROJCAT-001-brief.md` (SRC-1, new since revision 1). Supporting: `prd/reports/Resolution-INIT-PROJCAT-001.md` (decision record for CHG-01–CHG-24) and the PM's ad-hoc decisions ND-1–ND-3 recorded by `update-documents`.
+**Checks run:** 15 (11 semantic + 4 structural). Check 5 was SKIPPED; Checks 1 and 4 now run because SRC-1 exists.
+**Mode:** Incremental (prior report: `prd/reports/Validation-Report-INIT-PROJCAT-001.md`, revision 1, 2026-12-16)
+**Changes detected:** 13 sections modified (header, § 1–§ 7, § 9–§ 13, Stress test); 33 REQ changed or added (REQ-02–REQ-06, 09, 12–16, 20–24, 27; new REQ-29–REQ-34); 3 CAP changed (CAP-02, CAP-07, CAP-08); 1 source added (SRC-1)
+**Checks re-run:** 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, S1, S2, S3, S4. The edits reached almost every section and a source was added, so the conservative rule applied.
+**Checks carried forward:** none
+**Prior findings resolved:** 24 of 24 (VF-01 to VF-24)
+**Prior findings carried forward:** 0
+**New findings:** 17 (0 Critical, 10 Should Fix, 3 Verify, 4 Gaps)
 
-### Input inventory
+### Change manifest (Phase 0.2)
 
-| Input | Status |
-|-------|--------|
-| Requirements doc `prd/INIT-PROJCAT-001.md` | Read in full (263 lines). Byte-identical to `prd/reports/INIT-PROJCAT-001-prd-think-4.md` (C4) |
-| Source documents (SRC-N) | None. The PRD has no `(Source: SRC-N)` citations, and the brief was not saved |
-| Quality report `INIT-PROJCAT-001-prd-quality.md` | Read. It contains 3 observations for this stage, and all 3 are covered below (VF-05, VF-09, VF-04) |
-| Sibling requirements docs | None in `prd/` (C1–C3 are earlier drafts of this PRD, not siblings) |
-| Stage4 Scenario Matrix / Stage6 User Flows | Not present in this workspace. § 12 Journeys is the only flow artifact |
-| Config | `config/programme.yaml`, `config/service-catalog-tarento-sdd-poc-0538.yaml` (one live service: `projcat-meta`) |
+| Change | What changed | Sections affected | REQ/CAP affected |
+|---|---|---|---|
+| Resolution CHG-01–CHG-24 | Applied by `update-documents` | Header, § 1–§ 13, Stress test | REQ-02–06, 09, 12–16, 20–24, 27, 29–34; CAP-02, CAP-07, CAP-08 |
+| ND-1 (PM, ad hoc) | Overdue flag shown to every viewer (Basic tier) | REQ-20, § 4 field-to-tier table | REQ-20 |
+| ND-2 (PM, ad hoc) | Planned-end-date history visible at Team tier | REQ-05, § 7, J-08, § 4 table | REQ-05 |
+| ND-3 (PM, ad hoc) | Actual end date placed at Basic tier | § 4 table | REQ-06, REQ-15, REQ-16 |
+| CHG-14 | Brief saved verbatim as SRC-1 | Header, `prd/sources/` | — |
 
 ### Semantic Checks (content accuracy)
 
-| Check | Findings | Status |
-|-------|----------|--------|
-| 1. Source Accuracy | 0 | SKIPPED: no `SRC-N` citations, and the brief is not on disk (see VF-14) |
-| 2. Inference Detection | 2 | FAIL |
-| 3. Requirement Purity | 1 | FAIL |
-| 4. Over-Generalization | 0 | SKIPPED: no sourced statements to compare against a source's scope |
-| 5. Scope Boundary | 0 | SKIPPED: no sibling requirements docs |
-| 6. Testability | 4 | FAIL |
-| 7. Ambiguity | 2 | FAIL |
-| 8. Assumption-Req Dependency | 2 | FAIL |
-| 9. Negative Path Coverage | 5 | FAIL |
-| 10. Actor Capability | 3 | FAIL |
-| 11. Intra-Document Consistency | 3 | FAIL |
+| Check | Findings | Status | Mode |
+|-------|----------|--------|------|
+| 1. Source Accuracy | 3 | FAIL | Re-run (SRC-1 new) |
+| 2. Inference Detection | 1 | FAIL | Re-run |
+| 3. Requirement Purity | 0 | PASS | Re-run |
+| 4. Over-Generalization | 0 | PASS | Re-run (SRC-1 new) |
+| 5. Scope Boundary | 0 | SKIPPED: no sibling requirements docs | — |
+| 6. Testability | 4 | FAIL | Re-run |
+| 7. Ambiguity | 2 | FAIL | Re-run |
+| 8. Assumption-Req Dependency | 1 | FAIL | Re-run |
+| 9. Negative Path Coverage | 2 | FAIL | Re-run |
+| 10. Actor Capability | 2 | FAIL | Re-run |
+| 11. Intra-Document Consistency | 6 | FAIL | Always re-run |
 
 ### Structural Checks (document integrity)
 
-| Check | Findings | Status |
-|-------|----------|--------|
-| S1. Staleness | 1 | FAIL |
-| S2. Contradictions | 4 | FAIL |
-| S3. Cross-References | 2 | FAIL |
-| S4. Completeness | 3 | FAIL |
+| Check | Findings | Status | Mode |
+|-------|----------|--------|------|
+| S1. Staleness | 1 | FAIL | Always re-run |
+| S2. Contradictions | 5 | FAIL | Always re-run |
+| S3. Cross-References | 1 | FAIL | Always re-run |
+| S4. Completeness | 1 | FAIL | Always re-run |
 
 A finding that fails several checks is listed once, under its highest severity.
 
 ---
 
+## Resolved (fixed since prior report)
+
+| VF | Prior Location | Prior Check | Prior Finding | Resolution |
+|----|----------------|-------------|---------------|------------|
+| VF-01 | § 4 Admin row; matrix; REQ-14 | 10, S2 | An admin could give themselves Commercial access through owner or custodian assignment | CHG-01: REQ-29 (Team-only until leadership approves), REQ-30 (general reassignment), matrix footnote ¹, § 7 row, Custodian term |
+| VF-02 | Header | S1 | Header described an unpromoted candidate | CHG-02: title, Status `promoted`, "Promoted from" row, Score row |
+| VF-03 | REQ-03/24 vs § 7 | S2 | Closed-project membership was both fixed and editable | CHG-03: § 7 row replaced; audit log in REQ-03/24/09; lock 8 and OQ-13 aligned |
+| VF-04 | REQ-21 (a); § 1 | 6, 11 | Measure (a) could not be computed | CHG-04: REQ-12 keeps the last planned end date; *pending* exclusion; § 1 window. Follow-ups: VF-27, VF-36 |
+| VF-05 | REQ-15 | 7 | Rule within one filter and date-range basis undefined | CHG-05: OR within a filter, AND across filters, active-span overlap |
+| VF-06 | REQ-20; lock 10; term | 6, 7 | "Rescheduled" undefined | CHG-06: flag from the day after the planned end date; clears only while the date is today or later |
+| VF-07 | REQ-22/23, CAP-07, § 1 | 8 | Hidden dependency on OQ-02 | CHG-07: "Depends on OQ-02" marks; § 1 note |
+| VF-08 | REQ-02/04, OQ-07 | S2 | Unknown back-fill dates conflicted with the mandatory start date | CHG-08: approximate / unknown marker satisfies REQ-02. Follow-ups: VF-28, VF-34 |
+| VF-09 | § 5 vs § 12 | S3 | One-way CAP↔J links | CHG-09: J-01 added to CAP-08, J-04 added to CAP-02 |
+| VF-10 | J-01 | S3 | J-01 cited REQ-04 for custodian | CHG-10: now cites REQ-14 |
+| VF-11 | § 9 Performance | 2, 6 | Search target not testable | CHG-11: p95 ≤ 2 s, 10,000 projects, 100 concurrent users |
+| VF-12 | J-02 Abandon | 3 | UI prescription | CHG-12: reworded as a user need |
+| VF-13 | REQ-21 (a) | 8 | Rescheduling dropped projects from the denominator | CHG-13: date as recorded at the start of the period; § 7, assumption 3 and Stress test #2 updated |
+| VF-14 | Header "Brief" | 2 | Brief existed only in the conversation | CHG-14: `prd/sources/INIT-PROJCAT-001-brief.md` (SRC-1). Checks 1 and 4 now run |
+| VF-15 | § 9 Rollback vs REQ-03 | S2 | Owner could blank a submitted handover | CHG-15: REQ-12 non-empty and audit-log rule. Follow-up for the admin path: VF-29 |
+| VF-16 | REQ-06/16 | 6, S4 | No field-to-tier mapping | CHG-16 + ND-1/2/3: § 4 field-to-tier table. Residual gaps: VF-40 |
+| VF-17 | § 3 Links | 11, S4 | Links had no REQ | CHG-17: REQ-31 |
+| VF-18 | § 4 role admin | 10, S4 | Role administration had no REQs | CHG-18: REQ-32, REQ-33, § 7 row |
+| VF-19 | REQ-14; coverage view | 9 | Exited owners not surfaced | CHG-19: REQ-34; § 3 updated |
+| VF-20 | REQ-13 | 9, 10 | Previous-owner access undefined | CHG-20: REQ-13/14 extended. Follow-up: VF-37 |
+| VF-21 | REQ-01/05/12 | 9 | No impossible-date rules | CHG-21: three § 7 rows |
+| VF-22 | REQ-03/24 | 9 | Concurrent edits not covered | CHG-22: § 7 row |
+| VF-23 | REQ-27 | 9 | Merge could leave duplicate values | CHG-23: "keeps it once" |
+| VF-24 | REQ-04 vs REQ-12 | 11 | Handover and measure (a) undefined for back-fill | CHG-24: optional handover; excluded from measure (a) |
+
+---
+
 ## Critical (MUST FIX — factually wrong or misleading)
 
-| VF | Type | Location | Target | Check | Finding | Source Says | Doc Claims | Example | Recommendation |
-|----|------|----------|--------|-------|---------|-------------|------------|---------|----------------|
-| VF-01 | Semantic | § 4 Actions (Ops/PMO admin row); § 4 Access matrix; REQ-14; Domain terms "Custodian" | REQ-06, REQ-14, CAP-02 | 10, S2 | An admin can get Commercial access in two steps, although the access split says they cannot. The admin can "assign or reassign owner" of any project. The owner sees Commercial, and a custodian has "same rights as a PM". Nothing stops an admin from naming themselves, or anyone else, as owner or custodian. Neither the admin row nor REQ-14 limits who can be named. | § 4 Admin "Cannot": "View or edit Commercial fields unless also leadership"; § 7: "Commercial leakage is the highest-impact failure" | § 4 Admin "Can": "assign or reassign owner … complete handovers for people who exited"; § 4 matrix: Owner → Commercial ✓ | An admin without leadership reassigns project P's owner to themselves. They now see P's contract value band and billing model. The audit log records the reassignment but does not prevent it. | Decide the rule and write it as a REQ. Options: (a) an admin cannot assign themselves as owner or custodian; (b) when an admin is made owner or custodian, they get Team-level rights only, and Commercial is withheld until leadership approves; (c) admin reassignment of an owner needs leadership confirmation. Add a § 7 negative path either way. Also add an explicit REQ for general owner reassignment: today only REQ-01 (at creation) and REQ-14 (after an exit) cover it. |
+*None.*
 
 ## Should Fix (reframe, relocate, or make precise)
 
 | VF | Type | Location | Target | Check | Finding | Recommendation |
 |----|------|----------|--------|-------|---------|----------------|
-| VF-02 | Structural | Header table, lines 1–12 | — | S1 | The header still describes an unpromoted draft. Title "(prd-think candidate)"; "Status: candidate"; "Existing PRD: none — `prd/INIT-PROJCAT-001.md` not created or modified"; "Candidate path: `prd/reports/INIT-PROJCAT-001-prd-think-4.md`"; "Score: … not written by this skill". The file is now the promoted PRD, and the quality report gave it handover: yes. | Change the title suffix, set Status to "promoted", replace "Existing PRD" and "Candidate path" with "Promoted from `…-prd-think-4.md` on 2026-12-16", and point Score at `INIT-PROJCAT-001-prd-quality.md` (C4: 0 material FAILs). |
-| VF-03 | Structural | REQ-03; REQ-24; § 7 row "REQ-10 / REQ-11"; § 9 Privacy | REQ-03, REQ-24, REQ-10, REQ-11 | S2 | The PRD contradicts itself on whether a closed project's membership can be changed. REQ-03: "The owner can edit their project at all tiers, including after closure". REQ-24: an admin "can edit Basic and Team fields of any project, active or past". § 9 counts team and team history as Team-tier data. But § 7 says "membership of a closed project is fixed". Final-team membership also grants access (REQ-09), so this affects security. | State that membership, final team and team history are not covered by REQ-03 and REQ-24 edits once a project is closed. If admins need to correct a back-filled final team (REQ-04), add that as an explicit, audit-logged admin action. |
-| VF-04 | Semantic | REQ-21 measure (a); § 1 Kill assumption (a); REQ-01 | REQ-21, REQ-12, CAP-06 | 6, 11 | Measure (a) cannot be computed or tested as written. (1) It relies on the planned end date of closed projects, but no REQ says closing keeps the last planned end date next to the actual end date (REQ-12 only says "status becomes past with an end date"). (2) It does not say how to count a project whose grace period is still running when the period ends. Example: planned end on day 80 of a 90-day period, grace until day 110. Is it a failure, excluded, or pending? (3) "the period" is not tied to the 90-day kill window in § 1. The quality report raised point (1). | Add to REQ-12: "closing keeps the last planned end date alongside the actual end date". In REQ-21, state the treatment of projects still inside their grace period (suggested: exclude them from the denominator and list them as "pending"). In § 1, say which period the 90-day kill check uses. |
-| VF-05 | Semantic | REQ-15 | REQ-15, CAP-05, OQ-15 | 7 | "filters combine with AND" applies across filters. It does not say what happens when a user picks several values within one filter, for example two technologies. That case matters because OQ-15 makes domain and tech stack multi-valued. "date range" also does not name the date: start, planned end, actual end, or overlap with the project's active span. The quality report raised the first point. | Specify both rules, e.g. "values within one filter combine with OR; date range matches projects whose active span overlaps the range". Or park them as an OQ with a default. |
-| VF-06 | Semantic | REQ-20; Lock 10; Domain terms "Overdue for closure" | REQ-20, REQ-05 | 6, 7 | "neither closed nor rescheduled" does not define rescheduled. An owner could reschedule to another date that is already past, or to today. The REQ also does not say when the flag appears: the day after the planned end date, or after the grace period. | Define it: "flag clears only while the planned end date is today or later". State that the flag appears from the day after the planned end date, independent of the kill-measure grace period. |
-| VF-07 | Semantic | REQ-22, REQ-23, CAP-07, J-02; § 1 Job; OQ-02 | REQ-22, REQ-23, OQ-02 | 8 | OQ-02 is blocking, and its fallback is "confidential projects are visible only to people at Team tier or above". That fallback would replace REQ-23 and break the Job's "Every employee can find any current or past project". REQ-22, REQ-23 and CAP-07 depend on OQ-02 without saying so. | Mark REQ-22, REQ-23 and CAP-07 "depends on OQ-02". Add a note in § 1 that the "any project" claim excludes confidential projects if Legal refuses. |
-| VF-08 | Structural | REQ-02; REQ-01; REQ-04; OQ-07 | REQ-02, REQ-04, OQ-07 | S2 | OQ-07 asks whether back-filled records may carry "approximate **or unknown** dates" and defaults to "Yes". REQ-01 makes start date mandatory, and REQ-02 rejects a save with a mandatory field missing. If a back-filled date can be unknown, REQ-02 blocks the save. | Either let back-filled records carry a "date unknown" or "approximate" marker that satisfies REQ-02, or narrow the OQ-07 default to "approximate only, never blank". |
-| VF-09 | Structural | § 5 Capabilities vs § 12 Journeys | CAP-08 ↔ J-01; CAP-02 ↔ J-04 | S3 | The links between capabilities and journeys are not two-way. J-01 lists CAP-08 under Caps exercised, but CAP-08 lists only J-10. J-04 lists CAP-02, but CAP-02 lists J-02, J-03, J-05 and J-09, not J-04. The quality report raised the first pair; this check found the second. | Add J-01 to CAP-08's Journeys covered, and J-04 to CAP-02's. |
-| VF-10 | Structural | J-01 Primary edge | REQ-04, REQ-14 | S3 | J-01 says "Original PM has left → custodian assigned (REQ-04)". REQ-04 says only "with an owner". Custodian assignment is in REQ-14, which covers exits on existing records, not back-fill. | Cite REQ-14, or add to REQ-04 that the owner of a back-fill may be a custodian when the PM has left or is unknown. |
-| VF-11 | Semantic | § 9 Performance / capacity | — | 2, 6 | "Search results in about 2 s for up to 10,000 projects at organization headcount" cannot be tested as written. "About" sets no limit. No percentile is given. "At organization headcount" gives no concurrency figure. No source is cited; the line says "Proposal; engineering may challenge". | Restate it as a measurable target with a percentile and a load, e.g. "p95 ≤ 2 s with 10,000 projects and N concurrent users". Or move it to an OQ owned by PE with that default. |
-| VF-12 | Semantic | J-02 Abandon column | CAP-05 | 3 | "No match → empty result with active filters shown" tells the UI what to display. The need underneath is that the user can see why nothing matched and can widen the search. | Reword as the need ("user can tell which filters produced no results and change them"). Leave the presentation to design. |
+| VF-25 | Structural | REQ-30; REQ-13; § 4 footnote ¹ | REQ-30, REQ-13 | S2, 11 | REQ-13 (owner-initiated handover) says the previous owner "loses Commercial access and keeps Team access only while still an active member" and is "kept in team history". REQ-30 (owner or admin reassigns "at any time") says neither. Footnote ¹ ties the Commercial loss only to "a handover". Example: an admin reassigns project P from owner A to B under REQ-30. Nothing says that A loses Commercial or appears in team history. | Add REQ-13's previous-owner consequences to REQ-30's result, or cite them ("previous owner as in REQ-13"). |
+| VF-26 | Semantic | § 10 Assumption 1 "Dependent REQs" | REQ-13, REQ-30, REQ-34 | 8 | Assumption 1 (the SSO/directory reflects exits) lists REQ-06, 08, 09, 14 and 33. Three REQs also depend on it without being listed: REQ-34 detects exits, and REQ-13 and REQ-30 restrict successors to "a current employee". | Add REQ-13, REQ-30 and REQ-34 to Assumption 1's dependent REQs. |
+| VF-27 | Semantic | REQ-21 (a) | REQ-21, CAP-06 | 6, 7 | The denominator now uses the planned end date "as recorded at the **start** of the period". Two cases are undefined. (1) A project created, or first given a planned end date, during the period has no start-of-period date. (2) A project whose date is moved *earlier* into the period, during the period, falls outside the denominator. Example: project P is created on day 10 with a planned end on day 40, and nobody closes it. Is P counted in measure (a)? | State a rule for projects with no start-of-period planned end date, e.g. "use the first planned end date recorded during the period". Also say whether dates moved earlier into the period are counted. |
+| VF-28 | Semantic | REQ-15 vs REQ-04; § 7 row "REQ-12 / Actual end date before the start date" | REQ-15, REQ-04 | 6, 11 | REQ-04 allows any date of a back-filled record to be *approximate* or *unknown*. REQ-15's date range uses the "active span (start date to actual end date …)". It does not say how an unknown start or end date matches a range. Example: is a back-filled project with an unknown end date included in or excluded from a "2023" filter? Also, the § 7 "actual end date before the start date" row cites only REQ-12 (closure). REQ-04 (back-fill) sets an actual end date too. | Specify how date-range filters treat approximate and unknown dates, e.g. "unknown dates never match a date range; approximate dates match as recorded". Add REQ-04 to the § 7 actual-end-date row. |
+| VF-29 | Structural | REQ-12 vs REQ-24; § 9 Rollback | REQ-12, REQ-24 | S2 | REQ-12 limits post-submission handover edits by "the owner": a mandatory handover field cannot be emptied, and edits are audit-logged. REQ-24 lets an admin edit all Team fields of any project, and handover content is Team tier (§ 4 table). The non-empty limit is not stated for admins. § 9 Rollback still says "cannot be deleted *by the owner*". | Extend the REQ-12 limit to anyone who edits (owner or admin), or cross-reference it from REQ-24. Change § 9 Rollback to "cannot be deleted". |
+| VF-30 | Semantic | § 3 In scope | REQ-29, REQ-30, REQ-32, REQ-33 | 11 | The in-scope list was not updated for the new capabilities. It does not mention ownership reassignment, leadership approval of Commercial access for admin owners, or role administration (leadership grant and revoke, SSO-provisioned admins). Links (REQ-31) and the coverage view (REQ-34) are listed. | Add in-scope bullets for ownership reassignment with Commercial approval (REQ-29, REQ-30) and role administration (REQ-32, REQ-33). |
+| VF-31 | Structural | § 12 Journeys vs REQ-29, REQ-30, REQ-34 Evidence; § 5 | REQ-29, REQ-30, REQ-31, REQ-32, REQ-33, REQ-34; J-06; CAP-02; CAP-06 | S3, S4, 11 | REQ-29 (CAP-02), REQ-30 and REQ-34 (CAP-06) cite "live … J-06". J-06 does not describe an admin custodian awaiting leadership approval, an admin reassignment, or the coverage view listing exited owners. J-06's Caps exercised lists only CAP-04. CAP-02 and CAP-06 do not list J-06 under Journeys covered. REQ-31, REQ-32 and REQ-33 are not exercised by any journey. | Extend J-06 (edges: admin custodian → Commercial withheld until approval; exited owner listed in the coverage view). Add CAP-02 and CAP-06 to J-06 and J-06 to those CAPs. Either add a journey for role administration and links, or change those REQs' evidence to "unit" only. |
+| VF-32 | Structural | § 13 Domain terms "Final team" | REQ-09, REQ-03, REQ-24 | S2 | The term still reads "People who were active members when the project closed". Lock 8, REQ-09 and § 7 now allow the owner and admin to add people to the final team after closure, and those people were not active members at closure. | Reword, e.g. "People who were active members when the project closed, as corrected afterwards by the owner or admin (audit-logged)". |
+| VF-33 | Semantic | § 12 line "Paths not in the brief: J-04 to J-10 …" | J-01 | 1 | This can now be checked against SRC-1. The brief covers browsing by an intern, project detail for a joiner, commercial information for a PM, pre-sales search by domain or industry, and HR/Ops joining (a non-goal). It says nothing about an admin creating or back-filling records, so J-01 is also not in the brief. Partially accurate. | Add J-01 (record creation and back-fill by Ops/PMO) to the "not in the brief" list, and tag J-01's Trigger "(not in brief)". |
+| VF-34 | Structural | OQ-07 vs REQ-04 | OQ-07, REQ-04 | S1 | OQ-07 still asks "May back-filled records carry approximate or unknown dates?". REQ-04 now states the answer as settled behaviour without citing OQ-07. Other REQs that rely on an OQ default cite it (e.g. REQ-25 → OQ-15). | Either cite "(OQ-07 default)" in REQ-04, or close OQ-07 as decided by CHG-08. |
 
 ## Verify (needs user confirmation)
 
 | VF | Type | Location | Target | Check | Finding | Question for User |
 |----|------|----------|--------|-------|---------|-------------------|
-| VF-13 | Semantic | REQ-21 "(as recorded at the end of the period)"; § 7 row "REQ-05 / REQ-20"; Assumption 3; Stress test #2 | REQ-21, REQ-05 | 8 | Measure (a) uses the planned end date as recorded at the end of the period. An owner who moves the date past the period removes the project from the denominator. Repeated extensions therefore raise measure (a) rather than lower it. The PRD makes extensions visible (REQ-05) but does not feed them into the kill measure. | Is it acceptable for rescheduling to remove a project from measure (a)? If not, base the denominator on the planned end date at the start of the period, or report "rescheduled ≥ N times" next to measure (a). |
-| VF-14 | Semantic | Header "Brief: conversation (`/prd-think` arguments, 2026-12-16)"; § 1 Why now; Assumption 5 | — | 2 (blocks 1, 4) | The brief exists only in the `/prd-think` conversation, so nothing in the PRD can be traced to a source. Example: § 1 "lives in scattered spreadsheets and in individual PMs' and delivery heads' heads"; Assumption 5 "the brief's personas (intern / joiner / PM)". | Can the original brief be saved (e.g. `prd/sources/INIT-PROJCAT-001-brief.md`) so that Checks 1 and 4 can run on the next pass? Or do you accept the grill locks (§ 2) as the source of truth? |
-| VF-15 | Structural | § 9 Rollback "Submitted handovers cannot be deleted by the owner" vs REQ-03 | REQ-03, REQ-12 | S2 | REQ-03 lets the owner edit everything "at all tiers, including after closure". Could the owner empty the content of a submitted closure handover by editing it, which would work around the "cannot be deleted" rule? | Can owners edit submitted handover fields after closure? If not, add that to REQ-03 or REQ-12. If they can, should the edits be audit-logged like Commercial changes? |
+| VF-35 | Semantic | § 1 Why now; lock 2 | — | 1, 2 | SRC-1 says the aim is to "maintain all the projects in the organisation. This can benefit the organization as a whole." It does not say that knowledge leaves with people, or that it "lives in scattered spreadsheets and in individual PMs' and delivery heads' heads". That framing comes from the grill (lock 2) and is not in the brief. The current-state claim about spreadsheets, also used by the OQ-14 default, has no source. | Is lock 2 (the grill on 2026-12-16) the accepted source for the "Why now"? If so, cite it in § 1 ("lock 2"). Is the "scattered spreadsheets" current state confirmed? |
+| VF-36 | Semantic | § 1 Kill assumption; REQ-21 (a); OQ-01 | REQ-21 | 6, 11 | The kill check runs "90 days after launch" over "the 90-day window that starts at go-live", with a 30-day grace period. Under REQ-21 (a), projects whose grace period has not ended are *pending* and excluded. At day 90, projects with a planned end in days 61–90 are therefore pending, so measure (a) covers only projects ending in roughly the first 60 days. | Is that intended? If not: evaluate measure (a) at day 120 (window + grace), or define the window as the 90 days of planned end dates and evaluate once their grace periods end. |
+| VF-37 | Semantic | REQ-13; lock 8; § 4 matrix | REQ-13, REQ-09 | S2, 10 | Under REQ-13, the previous owner keeps Team access "only while still an active member". A closed project has no active members: its people are the final team (REQ-09). An owner who hands over a **closed** project therefore loses Team access entirely, unless they are also in the final team. This looks inconsistent with lock 8, where the people who ran a project keep Team access to it while employed. | When ownership of a closed project changes, should the previous owner keep Team access (e.g. as a final-team member)? Or is losing access intended? |
 
 ## Gaps (missing coverage)
 
 | VF | Type | Location | Target | Check | Finding | Suggested Addition |
 |----|------|----------|--------|-------|---------|-------------------|
-| VF-16 | Semantic | REQ-06 "Exactly the fields of their tier"; REQ-04; § 9 Privacy; OQ-06, OQ-11 | REQ-06, CAP-02 | 6, S4 | REQ-06 requires "exactly the fields of their tier", but the PRD does not say which fields make up each tier. Basic is implied by REQ-01. Commercial is parked in OQ-06. The Team-tier field list is not stated and has no OQ. Also unassigned: the closure handover fields (outcome summary, "reusable as reference" — which pre-sales needs), final team, team history, planned-end-date history, stale/overdue flags and the confidential flag. REQ-06 and REQ-16 cannot be tested until this is fixed. **Highest-priority gap.** | Add a field-to-tier table (or an OQ with a default). Suggested default: Basic = REQ-01 fields + stale flag + "reusable as reference"; Team = members, roles, team history, final team, closure/roll-off handover content, links; Commercial = OQ-06. |
-| VF-17 | Semantic | § 3 In scope "Links out to wiki, repositories and CRM as plain references" | — | 11, S4 | This in-scope item has no CAP, REQ or journey. Nothing says who adds links, at which tier they appear, or how a broken or restricted link is handled. | Add a REQ under CAP-01, e.g. "owner or admin can add labelled links; shown at [tier]". Or drop the item from scope. |
-| VF-18 | Semantic | § 4 Actions (admin "grant leadership role"); Lock 4; OQ-04 | — | 10, S4 | Role administration has no REQs. Granting or revoking leadership, and deciding who becomes an Ops/PMO admin and how that is revoked, appear only in § 4 prose. OQ-04 asks which roles hold leadership, not how the role is granted or removed. | Add REQs: an admin grants and revokes leadership (audit-logged, as § 9 already says); say who provisions admins (e.g. the SSO group, per Assumption 1). Add a § 7 row: "revoked leadership → next view drops to the matrix tier". |
-| VF-19 | Semantic | REQ-14; § 7 row "REQ-13 / REQ-14"; REQ-21 coverage view | REQ-14, CAP-04, CAP-06 | 9 | Nothing tells an admin that a project's owner has exited. § 7 says the "record [is] never ownerless", but until an admin acts, the owner is an exited person. Overdue and stale flags go only to that person and the admin, and nobody can close the project. The coverage view lists overdue items, not records with an exited owner. | Add a REQ: "Records whose owner has exited are listed in the coverage view until a custodian is assigned". Do the same for active members who exited without being rolled off. |
-| VF-20 | Semantic | REQ-13; § 4 matrix | REQ-13, REQ-06 | 9, 10 | REQ-13 does not say what access the previous owner keeps after handing over: Team (as a member?), Basic, or Commercial. It also does not say whether the successor must be a current employee, or what happens when the owner of a **closed** project exits. REQ-14 covers closure and roll-off handovers only. | Specify: the previous owner loses Commercial and keeps Team only if still an active member; the successor must be a current employee; when a closed project's owner exits, an admin assigns a custodian (extend REQ-14). |
-| VF-21 | Semantic | REQ-01, REQ-05, REQ-12 | REQ-05, REQ-12 | 9 | There is no rule for impossible dates: a planned end date before the start date, a newly set planned end date in the past (see VF-06), or an actual end date before the start date. | Add § 7 rows: planned end date before start date → rejected; new planned end date in the past → rejected (or allowed but still overdue). |
-| VF-22 | Semantic | REQ-03, REQ-24 | REQ-03, REQ-24 | 9 | The owner (REQ-03) and the admin (REQ-24) can both edit the same record, but the PRD does not say what happens when they edit it at the same time. Recovery is "last-edited-by and time" only (§ 9), so one person's change could silently overwrite the other's. | Add a § 7 row: "Two people edit the same record at once → the second save does not silently overwrite the first; the person saving is told". |
-| VF-23 | Semantic | REQ-27; OQ-15 | REQ-27, CAP-08 | 9 | OQ-15 makes domain and tech stack multi-valued. If a project already carries both the merged value and its replacement (e.g. "ReactJS" and "React"), REQ-27 does not say whether it ends up with one value or a duplicate. | Add to REQ-27's result: "a project that already has the replacement value keeps it once". |
-| VF-24 | Semantic | REQ-04 vs REQ-12; § 3 "Closure handover, required to close a project" | REQ-04, REQ-12, CAP-04 | 11 | A back-filled record (REQ-04) is created as "past" and never goes through closure. The PRD does not say whether back-filled projects need a closure handover, or whether they are left out of measure (a) and the closure gate. Without that, pre-sales may find back-filled projects without the "reusable as reference" field. | State whether REQ-04 requires the closure handover fields (perhaps optionally) and say that back-filled records are excluded from measure (a). |
+| VF-38 | Semantic | § 4 Field-to-tier mapping, Team row; OQ-11 | REQ-06, CAP-02 | 1, 7, 11 | SRC-1: "A new joinee to the project can see more details on the **high level architecture**, team members, **roles and responsibilities**". The Team row has members, roles and handover content, but no architecture description and no responsibilities. No field, OQ or non-goal covers them, so a persona need from the brief is dropped without a decision. The row also ends in "outcome summary **etc.**", which leaves the field list open. | Decide one of: (a) add a Team-tier "architecture summary" field and "responsibilities" alongside the role; (b) state that architecture is reached through links (REQ-31) and record that as a decision; (c) add an OQ. Replace "etc." with a reference to the OQ-11 field list. |
+| VF-39 | Semantic | REQ-29; § 4 Leadership row; non-goal 7 | REQ-29, CAP-02, OQ-06 | 9, 10 | (1) Nothing says where leadership finds pending approvals. There are no outbound notifications (non-goal 7), and the coverage view is admin-only. (2) While approval is pending or after a denial, the project's Commercial fields have no editor. The admin-owner cannot see them. Leadership "cannot edit records they do not own". Admins cannot edit Commercial (REQ-24). Example: an admin becomes custodian of P under REQ-14, approval is denied, and P's contract details can never be corrected. | Add a REQ for a surface where leadership sees pending approval requests. Define the denied or pending state: who maintains the Commercial fields (e.g. leadership may edit Commercial on such projects, or ownership must move to a non-admin), and whether the request can be raised again. |
+| VF-40 | Semantic | § 4 Field-to-tier mapping vs REQ-17, REQ-19, REQ-03, REQ-24, REQ-29 | REQ-06, REQ-16 | 6, S2 | REQ-06 requires "exactly the fields of their tier", so the table must be complete. It omits: the last-confirmed date (REQ-19 shows it with the stale flag "to every viewer"); the next review due date (REQ-17: "shown to owner and admin", a visibility the tiers cannot express); last-edited-by and time (REQ-03, REQ-24); the last planned end date kept at closure (REQ-12); and the approval state for an admin owner (REQ-29). | Add these fields to the table. Decide whether REQ-17's owner-and-admin-only visibility stays outside the tiers (as an exception) or moves to a tier. |
+| VF-41 | Semantic | REQ-09; § 7 row "REQ-03 / REQ-24 / REQ-09"; lock 8 | REQ-09, REQ-03, REQ-24 | 9 | After closure the owner and admin can now change the final team. REQ-09 covers only additions ("grants them Team access"). It does not say that removing a person from the final team revokes their Team access, or whether that is audit-logged as an access change. | Add to REQ-09: "Removing someone from the final team after closure revokes their Team access on their next view; the change is audit-logged". Mirror it in the § 7 row. |
 
 ## Clean (no issues found)
 
-None of the checks that ran came back clean. Checks 1, 4 and 5 were SKIPPED as shown in the summary table, so their results are not a PASS.
+- **Check 3 (Requirement Purity):** the new and changed REQs (REQ-29–REQ-34, REQ-12, REQ-15, REQ-20, REQ-21) and § 7 rows state needs, not UI or implementation. CHG-12 removed the only prior instance. The SSO-group provisioning in REQ-33 is recorded as an ownership decision (CHG-18), not a design prescription.
+- **Check 4 (Over-Generalization):** against SRC-1, "every employee sees Basic" generalizes the brief's intern example. The grill recorded this in lock 4 and assumption 5, so it is not a silent broadening. The PM → Commercial rule is consistent with the brief, and the extensions to custodian and leadership are grill decisions (lock 4, OQ-04).
 
 Verified without findings:
 
-- All `OQ-*` (01–15), lock (1–12) and assumption (1–8) references resolve.
-- Every REQ cites an existing CAP, and every CAP has at least one REQ.
-- Every `live` Evidence cell cites a CAP or J id.
-- Kill thresholds match between § 1 and OQ-01 (75% / 40% / 30 days / 90 days).
-- No `[TBD]` or `[PENDING]` markers remain.
-- No REQ prescribes a route, payload or framework.
+- Every `REQ-*` (01–34), `CAP-*` (01–08), `OQ-*` (01–15), `J-*` (01–10), lock (1–12) and assumption (1–8) reference resolves. The new references (§ 4 field-to-tier table, footnote ¹, "lock 9", "assumption 1") resolve too.
+- Every REQ cites an existing CAP, and every CAP has REQs and journeys. Every `live` Evidence cell cites a CAP or J id.
+- Kill thresholds are consistent between § 1 and OQ-01 (75% / 40% / 30-day grace / 90 days).
+- No `[TBD]` or `[PENDING]` markers.
+- ND-1 to ND-3 are applied consistently: REQ-20, REQ-05, § 7, J-08 and the § 4 table agree.
+- The blocking OQ-02 and OQ-04 are still open. That is outside this validation, but they must be decided before spec-draft.
 
 ---
 
 ## Recommended Next Steps
 
-1. **Fix VF-01 first.** It is the only Critical finding, and it touches the PRD's highest-impact failure mode (Commercial leakage). It needs a product decision on what admins may do with owner assignment.
-2. **Close VF-16 (field-to-tier mapping) next.** REQ-06 and REQ-16 cannot be tested until each tier's fields are defined.
-3. **Review findings interactively.** Run `/review-findings prd/reports/Validation-Report-INIT-PROJCAT-001.md` to go through each `VF-*` and produce `Resolution-INIT-PROJCAT-001.md`. Suggested order: Verify (VF-13–15), then Should Fix, then Gaps, with the Critical finding handled first as above.
-4. **Apply fixes** with `/update-documents` using the resolution file.
-5. **Re-run** `/validate-requirements prd/INIT-PROJCAT-001.md` (incremental mode, same canonical report path).
-6. Separately, as the quality report already says: get PM decisions on the blocking **OQ-02** (Legal) and **OQ-04** (leadership roles) before spec-draft.
-7. Optional: `/commit-workspace` to save the promoted PRD and this report on `chore/INIT-PROJCAT-001-prd` (the pin sets `commit_workspace: optional`).
+1. **Fix VF-39 first.** It is the most consequential gap: a project whose admin custodian is denied Commercial access has no one who can maintain its Commercial fields. It needs a product decision.
+2. **Answer the three Verify items** (VF-35 to VF-37). They are quick yes/no decisions on the kill-window timing, previous-owner access on closed projects, and the source for the "Why now".
+3. **Decide VF-38.** The brief's "high level architecture" for joiners is currently dropped without a decision.
+4. **Review interactively.** Run `/review-findings prd/reports/Validation-Report-INIT-PROJCAT-001.md` to produce resolution_revision 2 of `Resolution-INIT-PROJCAT-001.md`. Then run `/update-documents` and re-run this check incrementally against the same path.
+5. **Decide the blocking OQ-02 (Legal) and OQ-04 (leadership roles)** before spec-draft.
+6. Optional: `/commit-workspace` to save the updated PRD, the source brief, the resolution and this report on `chore/INIT-PROJCAT-001-prd` (the pin sets `commit_workspace: optional`).
 
 ---
 
@@ -129,38 +156,36 @@ handoff:
   artifact:
     path: prd/reports/Validation-Report-INIT-PROJCAT-001.md
   blockers:
-    - VF-01
-    - VF-02
-    - VF-03
-    - VF-04
-    - VF-05
-    - VF-06
-    - VF-07
-    - VF-08
-    - VF-09
-    - VF-10
-    - VF-11
-    - VF-12
-    - VF-13
-    - VF-14
-    - VF-15
-    - VF-16
-    - VF-17
-    - VF-18
-    - VF-19
-    - VF-20
-    - VF-21
-    - VF-22
-    - VF-23
-    - VF-24
+    - VF-25
+    - VF-26
+    - VF-27
+    - VF-28
+    - VF-29
+    - VF-30
+    - VF-31
+    - VF-32
+    - VF-33
+    - VF-34
+    - VF-35
+    - VF-36
+    - VF-37
+    - VF-38
+    - VF-39
+    - VF-40
+    - VF-41
   signals:
-    mode: full
-    report_revision: 1
-    critical: 1
-    should_fix: 11
+    mode: incremental
+    report_revision: 2
+    previous_revision: 1
+    prior_resolved: 24
+    prior_carried_forward: 0
+    new_findings: 17
+    critical: 0
+    should_fix: 10
     verify: 3
-    gaps: 9
-    checks_skipped: [1, 4, 5]
+    gaps: 4
+    checks_skipped: [5]
+    sources: [SRC-1]
     blocking_oqs_open: [OQ-02, OQ-04]
   next_candidates:
     - review-findings
@@ -171,5 +196,6 @@ handoff:
     recommended_skill: commit-workspace
     paths:
       - prd/INIT-PROJCAT-001.md
+      - prd/sources/INIT-PROJCAT-001-brief.md
       - prd/reports/
 ```
