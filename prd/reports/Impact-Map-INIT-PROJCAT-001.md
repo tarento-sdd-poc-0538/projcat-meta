@@ -1,21 +1,22 @@
 ---
 schema_version: 1
 initiative: INIT-PROJCAT-001
-map_revision: 2
+map_revision: 3
 source_prd: prd/INIT-PROJCAT-001.md
-source_prd_digest: sha256:81b4b141365fef8b11548ca43408b4a678f7feab068eccbb632e9b23fb1e01ec
-previous_revision: 1
-previous_artifact_commit: null
+source_prd_digest: sha256:dbb5484d75a655e5a847e987bd357858366fcecf90bcebfb4982546874e0c789
+previous_revision: 2
+previous_artifact_commit: 5352cedf0f7e14b08e650ce7fddcf3497b103fec
 change_reason: >-
-  IM-01 resolved (API plus web front end). projcat-api and projcat-web were
-  added to the service catalog and governance as status planned. Both are now
-  affected, a CTR-01 contract is minted, and a build order is derived.
-  Revision 1 was never committed, so previous_artifact_commit is null.
-material_change: true
-generated_at: 2026-12-16T06:37:14Z
+  PRD updated by CHG-49 (OQ-02 resolved: Legal accepts descriptor listing) and
+  CHG-50 (OQ-04 resolved: leadership = delivery heads and finance), validated
+  in report_revision 7; PRD digest changed. IM-02 resolved: projcat-api and
+  projcat-web created and bootstrapped on develop. Harness pin for
+  python-backend corrected to python-services-rules@v0.5.12.
+material_change: false
+generated_at: 2026-12-16T08:07:41Z
 ---
 
-# Impact map — INIT-PROJCAT-001 — revision 2
+# Impact map — INIT-PROJCAT-001 — revision 3
 
 > This file is generated locally before PR creation and becomes the scope source
 > of truth when committed. Effective approval is derived from a tech-lead
@@ -25,22 +26,23 @@ generated_at: 2026-12-16T06:37:14Z
 **Headline:** two planned repos deliver the whole PRD. `projcat-api` owns the
 data and **all** tier enforcement. `projcat-web` renders only what the API
 delivers. They meet at one new contract, CTR-01. Build order: api → web.
-Verdict: **PR READY** for a Draft PR. Gate 1 stays closed until OQ-02, OQ-04
-and IM-02 are resolved (§10).
+Revision 3 changes no repo scope: both scope digests are unchanged. It records
+the new PRD digest and closes IM-02, OQ-02 and OQ-04. **No blocking question is
+open.** Verdict: **PR READY**, and Gate 1 is ready for PE review.
 
 ## 1. Source and revision
 
 | Field | Value |
 |-------|-------|
-| PRD | `prd/INIT-PROJCAT-001.md` (committed at `8f76321`; unchanged since revision 1) |
-| PRD digest | `sha256:81b4b141365fef8b11548ca43408b4a678f7feab068eccbb632e9b23fb1e01ec` |
-| Map revision | `2` |
-| Previous revision | `1` (PR BLOCKED on IM-01) |
-| Previous artifact commit | none. Revision 1 was written locally and never committed. |
-| Change reason | IM-01 resolved: API plus web front end, registered as `status: planned` |
-| Material change | yes: affected repos added, contract minted, build order derived |
-| Service catalog | `config/service-catalog-tarento-sdd-poc-0538.yaml`, resolved through the unique `governance-tarento-sdd-poc-0538.yaml` org suffix. Exactly one match. **Uncommitted edits** add `projcat-api` and `projcat-web` and must ride on the same meta PR head as this map. |
-| Validation gate | `prd/reports/Validation-Report-INIT-PROJCAT-001.md` report_revision 6, outcome `pass`, 0 findings |
+| PRD | `prd/INIT-PROJCAT-001.md` (CHG-49, CHG-50 applied 2026-12-16; committed with this map) |
+| PRD digest | `sha256:dbb5484d75a655e5a847e987bd357858366fcecf90bcebfb4982546874e0c789` |
+| Map revision | `3` |
+| Previous revision | `2` (PR READY; Gate 1 open items IM-02, OQ-02, OQ-04) |
+| Previous artifact commit | `5352ced` |
+| Change reason | PRD digest changed (CHG-49 resolves OQ-02, CHG-50 resolves OQ-04); IM-02 resolved (repos created and bootstrapped) |
+| Material change | no: affected repos, both scope digests, CTR-01 and build order are unchanged. The PRD edits close open questions to their stated defaults and leave every REQ condition and result unchanged. Approval is still required on the new head, because the PRD digest changed. |
+| Service catalog | `config/service-catalog-tarento-sdd-poc-0538.yaml`, resolved through the unique `governance-tarento-sdd-poc-0538.yaml` org suffix. Exactly one match. Lists `projcat-api` and `projcat-web` (committed in `5352ced`). |
+| Validation gate | `prd/reports/Validation-Report-INIT-PROJCAT-001.md` report_revision 7, outcome `pass`, 0 findings, no blocking OQ open |
 
 ### T1 — PRD capability areas
 
@@ -52,7 +54,7 @@ and IM-02 are resolved (§10).
 | Closure and roll-off handover; ownership handover, reassignment, custodians | CAP-04; REQ-12–14, REQ-30, REQ-34 | Workflow, UI |
 | Tier-respecting search and filters (p95 ≤ 2 s at 10k projects / 100 users) | CAP-05; REQ-15, REQ-16; §9 Performance | Search |
 | Review cycle, stale and overdue flags, coverage view, kill measures | CAP-06; REQ-17–21, REQ-34 | Computation, admin reporting |
-| Confidential-client masking (depends on OQ-02) | CAP-07; REQ-22, REQ-23 | Field masking incl. search |
+| Confidential-client masking (OQ-02 resolved: Legal accepts) | CAP-07; REQ-22, REQ-23 | Field masking incl. search |
 | Maintained value lists and value requests | CAP-08; REQ-25–28 | Reference data, admin UI |
 | Identity, exit status and admin group from org SSO/directory | Assumption 1; REQ-08, REQ-33 | External integration |
 | Audit log and denied-access logging | §9 Security, Observability | Cross-cutting |
@@ -79,8 +81,8 @@ projcat-web never receives a field above the viewer's tier, so it cannot leak on
 
 | Service | Repo | Team | Scope summary | Scope digest | Spec to create | Confidence |
 |---------|------|------|---------------|--------------|----------------|------------|
-| projcat-api | tarento-sdd-poc-0538/projcat-api | @tarento-sdd-poc-0538/pe-team | System of record and API; server-side per-project tier enforcement on every read and search response; membership, handovers, ownership and custodians; leadership role and Commercial approvals; tier-respecting search with confidential masking; stale, overdue and coverage measures; value lists; audit log; SSO/directory identity. Provider of CTR-01. | `sha256:d358ec27359660bd8ede2caee7d50b767a22367fb74b42b0daaa21f20b760fa2` | `{product_spec_dir}/INIT-PROJCAT-001.md` in projcat-api | High |
-| projcat-web | tarento-sdd-poc-0538/projcat-web | @tarento-sdd-poc-0538/pe-team | Web UI with SSO sign-in that renders only what projcat-api delivers; search and record views; record, membership, closure, roll-off and ownership flows; admin and leadership screens; in-app indicators. Consumer of CTR-01. | `sha256:d0924810de42c844419c850ac0235d09e5eeb2827a851c0155b036b12ed3dba1` | `{product_spec_dir}/INIT-PROJCAT-001.md` in projcat-web | High |
+| projcat-api | tarento-sdd-poc-0538/projcat-api | @tarento-sdd-poc-0538/pe-team | System of record and API; server-side per-project tier enforcement on every read and search response; membership, handovers, ownership and custodians; leadership role and Commercial approvals; tier-respecting search with confidential masking; stale, overdue and coverage measures; value lists; audit log; SSO/directory identity. Provider of CTR-01. | `sha256:d358ec27359660bd8ede2caee7d50b767a22367fb74b42b0daaa21f20b760fa2` | `{product_spec_dir}/INIT-PROJCAT-001.md` in projcat-api (repo live; bootstrapped `f4ea172`) | High |
+| projcat-web | tarento-sdd-poc-0538/projcat-web | @tarento-sdd-poc-0538/pe-team | Web UI with SSO sign-in that renders only what projcat-api delivers; search and record views; record, membership, closure, roll-off and ownership flows; admin and leadership screens; in-app indicators. Consumer of CTR-01. | `sha256:d0924810de42c844419c850ac0235d09e5eeb2827a851c0155b036b12ed3dba1` | `{product_spec_dir}/INIT-PROJCAT-001.md` in projcat-web (repo live; bootstrapped `80eff4a`) | High |
 
 ### H2 canonical payloads (UTF-8, LF, one final newline)
 
@@ -158,61 +160,65 @@ relies on it. Merge order follows the arrow.
 
 ## 8. Revision diff
 
+Against revision 2 (`5352ced`).
+
 | Repo | Prior status | Current status | Scope digest changed? | Change |
 |------|--------------|----------------|-----------------------|--------|
-| projcat-api | (not in catalog) | affected | n/a, first digest | added |
-| projcat-web | (not in catalog) | affected | n/a, first digest | added |
+| projcat-api | affected | affected | no (`d358ec27…0fa2`) | unchanged |
+| projcat-web | affected | affected | no (`d0924810…dba1`) | unchanged |
 | projcat-meta | not affected | not affected | n/a | unchanged |
+
+Non-scope changes: the PRD digest changed (`81b4b141…01ec` → `dbb5484d…c789`); IM-02, OQ-02 and OQ-04 are resolved.
 
 ## 9. Downstream ripple ledger
 
 | Repo | In-flight artifact | Required action | Reason | Owner | Blocking |
 |------|--------------------|-----------------|--------|-------|----------|
-| projcat-api | none (repo not yet created) | open | Added in revision 2; spec opens after the latest approval and repo creation (IM-02) | @tarento-sdd-poc-0538/pe-team | no |
-| projcat-web | none (repo not yet created) | open | Added in revision 2; spec opens after approval, sequenced after projcat-api's CTR-01 | @tarento-sdd-poc-0538/pe-team | no |
-| projcat-meta | none | continue | Not affected in either revision | @tarento-sdd-poc-0538/pm-team | no |
+| projcat-api | none (bootstrap only, `f4ea172` on develop) | continue | Scope digest unchanged in revision 3; spec opens after Gate 1 approval and the meta merge | @tarento-sdd-poc-0538/pe-team | no |
+| projcat-web | none (bootstrap only, `80eff4a` on develop) | continue | Scope digest unchanged; spec opens after projcat-api's CTR-01 is agreed | @tarento-sdd-poc-0538/pe-team | no |
+| projcat-meta | none | continue | Not affected | @tarento-sdd-poc-0538/pm-team | no |
 
 ## 10. Open questions
 
 | ID | Lane | Question | Owner | Blocking | Required by | Default if deferred | Status |
 |----|------|----------|-------|----------|-------------|---------------------|--------|
 | IM-01 | PE / PM | Which repo(s) implement CAP-01 to CAP-08? | @tarento-sdd-poc-0538/pe-team | yes | prd-impact-map | none | **resolved**: API plus web front end, `projcat-api` (python-backend) and `projcat-web` (nextjs-frontend), registered `status: planned` (revision 2) |
-| IM-02 | PE | Create `projcat-api` and `projcat-web` on GitHub (`launchpad init-client --repo <name> --apply`; optional scaffold and harness) so spec-draft has a repo to write into. | @tarento-sdd-poc-0538/pe-team | yes | spec-draft | none | open |
+| IM-02 | PE | Create `projcat-api` and `projcat-web` on GitHub so spec-draft has a repo to write into. | @tarento-sdd-poc-0538/pe-team | yes | spec-draft | none | **resolved**: both repos created (public, `main` + `develop`), harness (`prayog-skills@v0.5.5`, sdd-delivery/v2) and forge templates merged to develop via projcat-api#1 (`f4ea172`) and projcat-web#1 (`80eff4a`) with pe-team approval |
 
-Blocking product questions carried from the PRD (registry `OQ-*`; not
-re-minted as `IM-*`):
+Product questions carried from the PRD (registry `OQ-*`; not re-minted as `IM-*`):
 
-| PRD ID | Question | Owner | Blocking | Required by | Map impact if answered against the default |
-|--------|----------|-------|----------|-------------|--------------------------------------------|
-| OQ-02 | Does Legal accept listing confidential projects with a generic descriptor? | PM / Legal | yes | spec-draft | If refused, CAP-07 changes from masking to visibility restriction. That changes the PRD digest and both scope summaries, so the map needs revision 3 (material). |
-| OQ-04 | Which roles hold "leadership"? | PM | yes | spec-draft | Likely no repo-scope change, unless the answer requires a directory-group sync instead of an admin grant (REQ-32). |
+| PRD ID | Question | Owner | Blocking | Status |
+|--------|----------|-------|----------|--------|
+| OQ-02 | Does Legal accept listing confidential projects with a generic descriptor? | PM / Legal | no (resolved) | **Resolved 2026-12-16** (CHG-49): Legal accepts; CAP-07 scope unchanged. User-confirmed; POC, no Legal ticket. |
+| OQ-04 | Which roles hold "leadership"? | PM | no (resolved) | **Resolved 2026-12-16** (CHG-50): delivery heads and finance, granted per person by an Ops/PMO admin (REQ-32); no repo-scope change. |
 
 > **Gate 1:** any row with `Blocking: yes` and `Status: open` **closes**
 > coding-readiness / Gate 1 until resolved or deferred with default
 > (`prayog-skills/references/id-conventions.md`). Spec-draft D1b fails closed.
-> Open now: **IM-02, OQ-02, OQ-04**.
+> Open now: **none**.
 
 ## 11. PR readiness handoff
 
 | Item | Value |
 |------|-------|
-| Verdict | **PR READY** (Draft PR; Gate 1 closed until IM-02, OQ-02, OQ-04 resolve) |
+| Verdict | **PR READY**. No blocking item; Gate 1 is ready for PE review on the new head. |
 | Collision detection | no-collision |
 | Collision evidence | Remote branches: `chore/INIT-PROJCAT-001-prd` (this initiative, no PR), `chore/bootstrap-meta-config`, `develop`, `main`. GitHub PRs (all states): #1 bootstrap (MERGED, unrelated). No other `INIT-PROJCAT-*` ids or `Impact-Map-*` artifacts. |
 | Human resolution | none |
 | Resolution completed | n/a (no collision) |
-| Existing PR | none |
-| Proposed branch | `chore/INIT-PROJCAT-001-prd` (exists, pushed at `8f76321`) |
+| Existing PR | https://github.com/tarento-sdd-poc-0538/projcat-meta/pull/2 (Draft, `impact-map-pending`, no reviews yet). Update it, do not open a second PR. |
+| Proposed branch | `chore/INIT-PROJCAT-001-prd` (PR head currently `5352ced`) |
 | Proposed base | `develop` |
 | Proposed title | `[INIT-PROJCAT-001] PRD — Project Catalogue register` |
-| Files to commit | `prd/reports/Impact-Map-INIT-PROJCAT-001.md`, `config/service-catalog-tarento-sdd-poc-0538.yaml`, `config/governance-tarento-sdd-poc-0538.yaml`, `config/harness-tarento-sdd-poc-0538.yaml` (PRD already committed) |
+| Files to commit | `prd/INIT-PROJCAT-001.md`, `prd/reports/Validation-Report-INIT-PROJCAT-001.md`, `prd/reports/Impact-Map-INIT-PROJCAT-001.md`, `config/harness-tarento-sdd-poc-0538.yaml` |
 | Reviewer | @tarento-sdd-poc-0538/pe-team |
 | Initial Gate 1 label | `impact-map-pending` |
-| Additional invalidation label | none |
-| Blocking items | None for opening the Draft PR. For Gate 1 approval: IM-02, OQ-02, OQ-04. |
+| Additional invalidation label | none: no review was submitted on revision 2, so there is no approval to invalidate. Keep `impact-map-pending`. |
+| Blocking items | none |
 
-**No GitHub side effects have occurred.** Commit the workspace, then open the
-Draft PR with `/open-draft-pr`, only after explicit authorization.
+**No GitHub side effects have occurred for revision 3.** Commit and push to the
+existing PR head, then update the PR #2 body with `/open-draft-pr`, only
+after explicit authorization.
 
 Labels must exist first: `launchpad apply-gates --meta --apply`.
 
@@ -227,18 +233,18 @@ knowledge is captured at closure and roll-off through mandatory handovers, and
 freshness and overdue-closure tracking feed the kill criterion.
 
 ## Impact-map summary
-- Revision: 2
-- PRD digest: `sha256:81b4b141365fef8b11548ca43408b4a678f7feab068eccbb632e9b23fb1e01ec`
-- Affected repos: projcat-api (`sha256:d358ec27…0fa2`), projcat-web (`sha256:d0924810…dba1`), both planned
+- Revision: 3
+- PRD digest: `sha256:dbb5484d75a655e5a847e987bd357858366fcecf90bcebfb4982546874e0c789`
+- Affected repos: projcat-api (`sha256:d358ec27…0fa2`), projcat-web (`sha256:d0924810…dba1`), both created and bootstrapped
 - Contract: CTR-01 projcat-api → projcat-web (new)
 - Build order: projcat-api → projcat-web
 - Deferred repos: none
-- Blocking questions: IM-02 (create repos), OQ-02 (Legal: confidential listing), OQ-04 (leadership roles)
+- Blocking questions: none (IM-02, OQ-02, OQ-04 resolved in revision 3)
 - Artifact: `prd/reports/Impact-Map-INIT-PROJCAT-001.md`
-- Also in this PR: catalog, governance and harness config registering the two repos
+- Also in this PR: catalog, governance and harness config registering the two repos; PRD CHG-49/50; validation report revision 7
 
 ## Gate 1 — engineering handoff readiness
-- [ ] Product/domain blocking questions are resolved in committed artifacts (IM-02, OQ-02, OQ-04)
+- [x] Product/domain blocking questions are resolved in committed artifacts (IM-02, OQ-02, OQ-04)
 - [ ] Impact-map scope and dependency order are complete
 - [ ] PRD digest and map revision match this PR head
 - [ ] PE/tech lead has reviewed the exact current head
@@ -255,9 +261,9 @@ Tech lead must review this artifact on the meta PR and submit GitHub
 ```text
 Impact map approved
 initiative: INIT-PROJCAT-001
-map_revision: 2
+map_revision: 3
 meta_pr_head_sha: {SHA after this artifact is committed}
-prd_digest: sha256:81b4b141365fef8b11548ca43408b4a678f7feab068eccbb632e9b23fb1e01ec
+prd_digest: sha256:dbb5484d75a655e5a847e987bd357858366fcecf90bcebfb4982546874e0c789
 artifact: prd/reports/Impact-Map-INIT-PROJCAT-001.md
 ```
 
@@ -283,25 +289,28 @@ handoff:
   outcome: pass
   artifact:
     path: prd/reports/Impact-Map-INIT-PROJCAT-001.md
-    digest: sha256:81b4b141365fef8b11548ca43408b4a678f7feab068eccbb632e9b23fb1e01ec
+    digest: sha256:dbb5484d75a655e5a847e987bd357858366fcecf90bcebfb4982546874e0c789
   blockers: []
   signals:
-    map_revision: 2
-    previous_revision: 1
-    material_change: true
-    source_prd_digest: sha256:81b4b141365fef8b11548ca43408b4a678f7feab068eccbb632e9b23fb1e01ec
+    map_revision: 3
+    previous_revision: 2
+    previous_artifact_commit: 5352cedf0f7e14b08e650ce7fddcf3497b103fec
+    material_change: false
+    source_prd_digest: sha256:dbb5484d75a655e5a847e987bd357858366fcecf90bcebfb4982546874e0c789
     service_catalog: config/service-catalog-tarento-sdd-poc-0538.yaml
     collision_detection: no-collision
+    existing_pr: https://github.com/tarento-sdd-poc-0538/projcat-meta/pull/2
     affected_repos: [projcat-api, projcat-web]
     deferred_repos: []
     not_affected_repos: [projcat-meta]
     scope_digests:
       projcat-api: sha256:d358ec27359660bd8ede2caee7d50b767a22367fb74b42b0daaa21f20b760fa2
       projcat-web: sha256:d0924810de42c844419c850ac0235d09e5eeb2827a851c0155b036b12ed3dba1
+    scope_digests_changed: false
     contracts: [CTR-01]
     build_order: [projcat-api, projcat-web]
-    gate1_blocking_open: [IM-02, OQ-02, OQ-04]
-    resolved: [IM-01]
+    gate1_blocking_open: []
+    resolved: [IM-01, IM-02, OQ-02, OQ-04]
     pr_ready: true
     verdict: PR READY
   next_candidates:
@@ -318,11 +327,12 @@ handoff:
     body_path: prd/reports/Impact-Map-INIT-PROJCAT-001.md
     head: chore/INIT-PROJCAT-001-prd
     base: develop
+    existing_pr: 2
     reviewers:
       - tarento-sdd-poc-0538/pe-team
     commit_paths:
+      - prd/INIT-PROJCAT-001.md
+      - prd/reports/Validation-Report-INIT-PROJCAT-001.md
       - prd/reports/Impact-Map-INIT-PROJCAT-001.md
-      - config/service-catalog-tarento-sdd-poc-0538.yaml
-      - config/governance-tarento-sdd-poc-0538.yaml
       - config/harness-tarento-sdd-poc-0538.yaml
 ```
